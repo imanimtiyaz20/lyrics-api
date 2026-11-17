@@ -1,13 +1,17 @@
 package lyricapiv2.server.controller;
 
+import lyricapiv2.server.ShutdownNotice;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.view.RedirectView;
 
 @RestController
 public class RootController {
     @GetMapping("/")
-    public RedirectView home() {
-        return new RedirectView("https://lyrics.lewdhutao.my.eu.org");
+    public ResponseEntity<String> home() {
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(ShutdownNotice.MESSAGE);
     }
 }

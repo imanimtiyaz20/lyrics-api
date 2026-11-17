@@ -1,6 +1,5 @@
 'use client';
 
-import Search from "./Search";
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
@@ -20,15 +19,9 @@ export default function Navbar() {
                         <a href="/" className="text-gray-700 hover:text-primary-700 text-sm">
                             Home
                         </a>
-                        <a href="/documentation/get-started" className="text-gray-700 hover:text-primary-700 text-sm">
-                            Documentation
-                        </a>
                         <a href="https://github.com/LewdHuTao/lyrics-api" className="text-gray-700 hover:text-primary-700 text-sm" target="_blank" rel="noopener noreferrer">
                             Github
                         </a>
-
-
-                        <Search className="w-64" />
                     </div>
 
                     <button className="md:hidden p-2 text-gray-700" onClick={() => setOpen(!open)}>
@@ -42,14 +35,9 @@ export default function Navbar() {
                         <a href="/" className="block text-gray-700 text-sm">
                             Home
                         </a>
-                        <a href="/documentation/get-started" className="block text-gray-700 text-sm">
-                            Documentation
-                        </a>
                         <a href="https://github.com/LewdHuTao/lyrics-api" className="block text-gray-700 text-sm">
                             Github
                         </a>
-
-                        <Search className="w-full" />
                     </div>
                 )}
             </div>

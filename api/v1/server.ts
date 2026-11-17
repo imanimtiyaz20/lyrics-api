@@ -1,10 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
-import path from 'path';
 import useragent from 'useragent';
 
-import musixmatch from './search_engine/musixmatch/router';
-import genius from './search_engine/genius/router';
-import youtube from './search_engine/youtube/router';
+import { SHUTDOWN_NOTICE } from './notice';
 import log from "./utils/logger";
 
 const app = express();
@@ -22,12 +19,9 @@ function logDetails(req: Request, res: Response, next: NextFunction) {
 }
 
 app.use(logDetails);
-app.use(musixmatch);
-app.use(genius);
-app.use(youtube);
 
-app.get('/', async (req, res) => {
-  res.sendFile(path.join(__dirname, 'documentation', 'index.html'));
+app.use((req, res) => {
+  res.status(200).type('text/plain').send(SHUTDOWN_NOTICE);
 });
 
 export const startServer = () => {

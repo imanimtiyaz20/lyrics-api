@@ -1,7 +1,7 @@
 {
   "name": "lyrics-api",
   "version": "1.1.5",
-  "description": "A simple lyrics API that can fetch lyrics from Musixmatch and Genius API.",
+  "description": "A no-longer-maintained lyrics API. Every endpoint returns a shutdown notice.",
   "main": "index.ts",
   "scripts": {
     "start": "ts-node index.ts",
